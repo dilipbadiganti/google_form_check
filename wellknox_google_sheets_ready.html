@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Wellknox - India’s First &amp; Most Advanced Medical Rehabilitation Center. 200+ beds, Robotic Exoskeleton, Aquatherapy, Long-Term ICU with 14 ventilators &amp; on-site dialysis across Hyderabad." name="description"/>
+<meta content="Wellknox, medical rehabilitation, robotic rehab, aquatherapy, long term ICU, stroke rehab, Hyderabad rehab center" name="keywords"/>
+<title>Wellknox | India’s First &amp; Most Advanced Medical Rehabilitation Center</title>
+<!-- 
+      Tailwind CSS Play CDN (https://cdn.tailwindcss.com) 
+      Used for this single-file prototype to enable full utility-first styling without a build step.
+      For real production deployment, replace this with a proper Tailwind CSS build 
+      (using Tailwind CLI or PostCSS) and enable content purging.
+      The console warning is suppressed below for a clean client demo experience.
+    -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Suppress the "should not be used in production" warning from Tailwind Play CDN -->
+<script>
+      (function suppressTailwindWarning() {
+        const originalWarn = console.warn;
+        console.warn = function (msg, ...rest) {
+          if (typeof msg === 'string' && msg.includes('cdn.tailwindcss.com')) {
+            return; // intentionally suppressed for this demo/prototype
+          }
+          originalWarn.apply(console, [msg, ...rest]);
+        };
+      })();
+    </script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --primary-green: #0A5C36;
+            --accent-gold: #C9A227;
+            --light-bg: #F8FAF9;
+            --text-dark: #1F2937;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .section-header {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #0A5C36, #C9A227);
+            border-radius: 3px;
+        }
+
+        .wellknox-green {
+            color: #0A5C36;
+        }
+        
+        .wellknox-gold {
+            color: #C9A227;
+        }
+
+        .premium-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+        }
+        
+        .premium-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-active {
+            color: #0A5C36;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .nav-active:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #0A5C36;
+        }
+
+        .three-container {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            background: #0F172A;
+        }
+
+        .clinical-shadow {
+            box-shadow: 0 10px 15px -3px rgb(15 92 54 / 0.1), 0 4px 6px -4px rgb(15 92 54 / 0.1);
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .rehab-pill {
+            background: linear-gradient(135deg, #0A5C36, #0F5C3E);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            letter-spacing: -.025em;
+        }
+
+        .modal {
+            animation: modalPopIn 0.2s ease-out forwards;
+        }
+
+        @keyframes modalPopIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .three-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #0A5C36;
+            text-shadow: 0 1px 2px rgb(255 255 255 / 0.8);
+        }
+
+        .equipment-hex {
+            transition: all 0.2s ease;
+        }
+
+        .equipment-hex:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .trust-badge {
+            background: linear-gradient(white, #F8FAF9);
+            border: 1px solid #E5E7EB;
+        }
+
+        .wellknox-timeline {
+            background: linear-gradient(#0A5C36, #0F5C3E);
+        }
+
+        .healthcare-hero {
+            background: linear-gradient(135deg, #0A5C36 0%, #0F5C3E 100%);
+        }
+
+        .interactive-3d {
+            cursor: grab;
+        }
+        
+        .interactive-3d:active {
+            cursor: grabbing;
+        }
+
+        .filter-chip {
+            transition: all 0.2s ease;
+        }
+        
+        .filter-chip.active {
+            background-color: #0A5C36;
+            color: white;
+            border-color: #0A5C36;
+        }
+
+        .metric-value {
+            font-size: 2.25rem;
+            line-height: 2.25rem;
+            font-weight: 700;
+            color: #0A5C36;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAF9] text-[#1F2937] antialiased">
+<!-- NAVBAR -->
+<nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+<div class="max-w-screen-2xl mx-auto">
+<div class="px-8 py-5 flex items-center justify-between">
+<div class="flex items-center gap-x-3">
+<!-- Logo -->
+<div class="flex items-center gap-x-3">
+<div class="w-11 h-11 bg-[#0A5C36] rounded-2xl flex items-center justify-center shadow-inner">
+<div class="text-white text-3xl font-bold tracking-tighter">W</div>
+</div>
+<div>
+<div class="font-semibold text-2xl tracking-tighter wellknox-green">wellknox</div>
+<div class="text-[10px] text-gray-500 -mt-1 font-medium tracking-[1.5px]">THE WELLNESS EXPERT</div>
+</div>
+</div>
+</div>
+<!-- Desktop Nav -->
+<div class="hidden lg:flex items-center gap-x-8 text-sm font-medium">
+<a class="nav-link px-3 py-1.5 text-gray-600 hover:text-[#0A5C36] transition-colors" href="#journey">Our Journey</a>
+<a class="nav-link px-3 py-1.5 text-gray-600 hover:text-[#0A5C36] transition-colors" href="#why">Why Wellknox</a>
+<a class="nav-link px-3 py-1.5 text-gray-600 hover:text-[#0A5C36] transition-colors" href="#programs">Programs</a>
+<a class="nav-link px-3 py-1.5 text-gray-600 hover:text-[#0A5C36] transition-colors" href="#technology">Technology</a>
+<a class="nav-link px-3 py-1.5 text-gray-600 hover:text-[#0A5C36] transition-colors" href="#icu">Long-Term ICU</a>
+<a class="nav-link px-3 py-1.5 text-gray-600 hover:text-[#0A5C36] transition-colors" href="#locations">Locations</a>
+</div>
+<div class="flex items-center gap-x-3">
+<a class="hidden md:flex items-center gap-x-2 px-4 py-2 text-sm font-semibold text-[#0A5C36] hover:bg-[#0A5C36]/5 rounded-3xl transition-colors" href="tel:9133560111">
+<i class="fa-solid fa-phone text-base"></i>
+<span class="font-mono tracking-tight">91335 60111</span>
+</a>
+<button class="px-6 py-2.5 bg-[#0A5C36] hover:bg-[#0F5C3E] text-white text-sm font-semibold rounded-3xl flex items-center gap-x-2 shadow-sm transition-all active:scale-[0.985]" onclick="openConsultationModal()">
+<span>Request Consultation</span>
+</button>
+<!-- Mobile Menu -->
+<button class="lg:hidden w-10 h-10 flex items-center justify-center text-gray-600 hover:text-[#0A5C36]" id="mobile-menu-btn">
+<i class="fa-solid fa-bars text-xl"></i>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- HERO -->
+<header class="healthcare-hero text-white">
+<div class="max-w-screen-2xl mx-auto px-8 pt-16 pb-20">
+<div class="grid lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7">
+<div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-3xl mb-6 border border-white/20">
+<div class="flex items-center">
+<div class="w-2 h-2 bg-[#C9A227] rounded-full animate-pulse"></div>
+<span class="ml-2 text-sm font-medium tracking-wider">ESTD 2014 • INDIA'S PIONEER</span>
+</div>
+</div>
+<h1 class="text-6xl lg:text-7xl leading-[1.05] font-bold tracking-tighter mb-6">
+                        India’s First &amp;<br/>Most Advanced<br/>Medical Rehabilitation Center
+                    </h1>
+<p class="max-w-lg text-xl text-white/90 mb-9 leading-relaxed">
+                        Restoring independence through world-class robotic technology, 
+                        aquatherapy, and India’s first long-term ICU for complex rehabilitation.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 bg-white text-[#0A5C36] font-semibold rounded-3xl flex items-center gap-x-3 hover:bg-[#F8FAF9] transition-all shadow-xl text-base active:scale-[0.985]" onclick="document.getElementById('technology').scrollIntoView({ behavior: 'smooth' })">
+<span>Explore Advanced Technology</span>
+<i class="fa-solid fa-arrow-right"></i>
+</button>
+<button class="px-8 py-4 border-2 border-white/70 hover:bg-white/10 text-white font-semibold rounded-3xl flex items-center gap-x-3 transition-all text-base" onclick="openConsultationModal()">
+<span>Book a Consultation</span>
+</button>
+</div>
+<div class="mt-8 flex items-center gap-x-8 text-sm">
+<div class="flex items-center gap-x-2">
+<div class="flex -space-x-1">
+<div class="w-6 h-6 bg-white/30 rounded-full border border-white/40"></div>
+<div class="w-6 h-6 bg-white/30 rounded-full border border-white/40"></div>
+<div class="w-6 h-6 bg-white/30 rounded-full border border-white/40"></div>
+</div>
+<span class="text-white/80 text-xs font-medium">200+ beds • 5 centers</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5">
+<div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8">
+<div class="flex items-center justify-between mb-6">
+<div>
+<div class="text-white/70 text-xs tracking-[1px] font-medium">CURRENT CAPACITY</div>
+<div class="text-6xl font-bold tabular-nums tracking-tighter">200</div>
+<div class="text-white/80 -mt-1">beds across Hyderabad</div>
+</div>
+<div class="text-right">
+<div class="inline-block px-3 py-1 bg-[#C9A227] text-[#0A5C36] text-xs font-bold rounded-2xl">EXPANDING TO 400 BEDS BY 2026</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 text-center text-xs">
+<div class="bg-white/10 rounded-2xl p-3">
+<div class="font-mono text-2xl font-semibold">14</div>
+<div class="text-white/70 mt-0.5">Ventilators</div>
+</div>
+<div class="bg-white/10 rounded-2xl p-3">
+<div class="font-mono text-2xl font-semibold">50</div>
+<div class="text-white/70 mt-0.5">LT ICU Beds</div>
+</div>
+<div class="bg-white/10 rounded-2xl p-3">
+<div class="font-mono text-2xl font-semibold">24×7</div>
+<div class="text-white/70 mt-0.5">Critical Care</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- TRUST BAR -->
+<div class="border-b bg-white">
+<div class="max-w-screen-2xl mx-auto px-8 py-5">
+<div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-sm">
+<div class="flex items-center gap-x-2 text-gray-600">
+<i class="fa-solid fa-check-circle text-[#0A5C36]"></i>
+<span class="font-medium">India’s 1st In-Patient Medical Rehab (2014)</span>
+</div>
+<div class="flex items-center gap-x-2 text-gray-600">
+<i class="fa-solid fa-check-circle text-[#0A5C36]"></i>
+<span class="font-medium">Full Body Robotic Exoskeleton</span>
+</div>
+<div class="flex items-center gap-x-2 text-gray-600">
+<i class="fa-solid fa-check-circle text-[#0A5C36]"></i>
+<span class="font-medium">Temperature-Controlled Aquatherapy</span>
+</div>
+<div class="flex items-center gap-x-2 text-gray-600">
+<i class="fa-solid fa-check-circle text-[#0A5C36]"></i>
+<span class="font-medium">On-site Haemodialysis in ICU</span>
+</div>
+</div>
+</div>
+</div>
+<!-- OUR JOURNEY + 3D GROWTH VISUALIZATION -->
+<section class="max-w-screen-2xl mx-auto px-8 pt-16 pb-12" id="journey">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-y-4">
+<div>
+<div class="rehab-pill inline-block mb-3">OUR JOURNEY</div>
+<h2 class="text-5xl font-bold tracking-tighter wellknox-green">From 25 beds to India’s largest</h2>
+<p class="mt-3 max-w-md text-gray-600">A legacy of firsts in Indian medical rehabilitation, built year by year with clinical excellence.</p>
+</div>
+<button class="hidden lg:flex items-center gap-x-2 text-sm font-medium px-5 h-10 rounded-3xl border border-gray-300 hover:bg-white transition-colors" onclick="resetJourneyCamera()">
+<i class="fa-solid fa-sync-alt"></i>
+<span>Reset View</span>
+</button>
+</div>
+<!-- 3D Journey Scene -->
+<div class="grid lg:grid-cols-12 gap-8">
+<div class="lg:col-span-7">
+<div class="three-container bg-[#0F172A] p-1 rounded-3xl shadow-2xl">
+<canvas class="w-full rounded-[22px] interactive-3d" height="520" id="journey-canvas" width="800"></canvas>
+</div>
+<div class="flex justify-center mt-3">
+<div class="text-xs text-gray-500 flex items-center gap-x-2">
+<i class="fa-solid fa-mouse"></i>
+<span>Drag to orbit • Scroll to zoom • Click pillars for details</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5">
+<div class="bg-white rounded-3xl p-8 border border-gray-100 h-full flex flex-col">
+<h3 class="font-semibold text-xl mb-6">Milestone Growth</h3>
+<div class="space-y-4 flex-1">
+<div class="journey-year-btn cursor-pointer flex items-center justify-between p-4 rounded-2xl border border-gray-200 hover:border-[#0A5C36] group" onclick="selectJourneyYear(2014)">
+<div>
+<div class="font-mono text-3xl font-bold text-[#0A5C36]">2014</div>
+<div class="text-sm text-gray-600">25 beds • India’s first inpatient medical rehab</div>
+</div>
+<div class="text-right">
+<div class="text-xs px-3 py-1 bg-emerald-100 text-emerald-700 rounded-2xl font-medium">START</div>
+</div>
+</div>
+<div class="journey-year-btn cursor-pointer flex items-center justify-between p-4 rounded-2xl border border-gray-200 hover:border-[#0A5C36] group" onclick="selectJourneyYear(2018)">
+<div>
+<div class="font-mono text-3xl font-bold text-[#0A5C36]">2018</div>
+<div class="text-sm text-gray-600">100 beds • India’s first Long-Term ICU</div>
+</div>
+</div>
+<div class="journey-year-btn cursor-pointer flex items-center justify-between p-4 rounded-2xl border border-gray-200 hover:border-[#0A5C36] group" onclick="selectJourneyYear(2020)">
+<div>
+<div class="font-mono text-3xl font-bold text-[#0A5C36]">2020</div>
+<div class="text-sm text-gray-600">150 beds • India’s first Aquatherapy</div>
+</div>
+</div>
+<div class="journey-year-btn cursor-pointer flex items-center justify-between p-4 rounded-2xl border border-gray-200 hover:border-[#0A5C36] group" onclick="selectJourneyYear(2024)">
+<div>
+<div class="font-mono text-3xl font-bold text-[#0A5C36]">2024</div>
+<div class="text-sm text-gray-600">200 beds • Current capacity</div>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t mt-auto text-xs text-gray-500">
+                        Planned: <span class="font-semibold text-[#0A5C36]">300 beds (2025)</span> → <span class="font-semibold text-[#0A5C36]">400 beds (2026)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- WHY WELLKNOX / COMPARISON -->
+<section class="bg-white border-y" id="why">
+<div class="max-w-screen-2xl mx-auto px-8 py-16">
+<div class="max-w-2xl mb-10">
+<div class="rehab-pill mb-3">THE WELLKNOX DIFFERENCE</div>
+<h2 class="text-5xl font-bold tracking-tighter wellknox-green">Why families choose Wellknox over every other rehab in India</h2>
+</div>
+<!-- Comparison Table -->
+<div class="overflow-x-auto">
+<table class="w-full min-w-[800px] border-collapse">
+<thead>
+<tr class="border-b border-gray-200">
+<th class="text-left py-5 px-6 font-semibold text-lg w-72">Capability</th>
+<th class="text-center py-5 px-6">
+<div class="flex flex-col items-center">
+<span class="font-bold text-xl wellknox-green">WELLKNOX</span>
+<span class="text-xs text-emerald-600 font-medium">India’s #1</span>
+</div>
+</th>
+<th class="text-center py-5 px-6 font-semibold text-lg text-gray-500">Other Rehabilitations</th>
+</tr>
+</thead>
+<tbody class="text-sm divide-y divide-gray-100">
+<tr>
+<td class="py-4 px-6 font-medium">Robotics &amp; Advanced Technology</td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-emerald-500 text-xl"></i></td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-times text-red-400 text-xl"></i></td>
+</tr>
+<tr>
+<td class="py-4 px-6 font-medium">Temperature-Controlled Aquatherapy</td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-emerald-500 text-xl"></i></td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-times text-red-400 text-xl"></i></td>
+</tr>
+<tr>
+<td class="py-4 px-6 font-medium">Dedicated Long-Term ICU</td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-emerald-500 text-xl"></i></td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-times text-red-400 text-xl"></i></td>
+</tr>
+<tr>
+<td class="py-4 px-6 font-medium">Invasive Ventilators (14 units)</td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-emerald-500 text-xl"></i></td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-times text-red-400 text-xl"></i></td>
+</tr>
+<tr>
+<td class="py-4 px-6 font-medium">On-site Haemodialysis</td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-emerald-500 text-xl"></i></td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-times text-red-400 text-xl"></i></td>
+</tr>
+<tr>
+<td class="py-4 px-6 font-medium">Multi-Disciplinary Critical Care Team 24×7</td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-emerald-500 text-xl"></i></td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-times text-red-400 text-xl"></i></td>
+</tr>
+<tr>
+<td class="py-4 px-6 font-medium">Central Oxygen &amp; Suction</td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-emerald-500 text-xl"></i></td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-times text-red-400 text-xl"></i></td>
+</tr>
+<tr>
+<td class="py-4 px-6 font-medium">5-Star Ambience &amp; Patient Experience</td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-check text-emerald-500 text-xl"></i></td>
+<td class="py-4 px-6 text-center"><i class="fa-solid fa-times text-red-400 text-xl"></i></td>
+</tr>
+<tr class="bg-emerald-50/60">
+<td class="py-4 px-6 font-semibold">Doctors on-site</td>
+<td class="py-4 px-6 text-center font-semibold text-emerald-700">Critical Care team 24×7</td>
+<td class="py-4 px-6 text-center text-gray-500">MBBS DMO only</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-6 text-xs text-gray-500 max-w-prose">
+                All capabilities listed above are directly from Wellknox’s official clinical infrastructure. 
+                No other rehabilitation center in India offers this complete combination of advanced technology and critical care under one roof.
+            </div>
+</div>
+</section>
+<!-- MULTI-SPECIALITY PROGRAMS -->
+<section class="max-w-screen-2xl mx-auto px-8 py-16" id="programs">
+<div class="flex justify-between items-end mb-8">
+<div>
+<div class="rehab-pill mb-3">COMPREHENSIVE CARE</div>
+<h2 class="text-5xl font-bold tracking-tighter wellknox-green">Multi-Speciality Rehab Programs</h2>
+</div>
+<!-- Filters -->
+<div class="hidden md:flex items-center gap-x-2 bg-white p-1 rounded-3xl border">
+<button class="filter-chip active px-5 py-1.5 text-sm font-medium rounded-[22px] px-6" id="filter-all" onclick="filterPrograms('all')">All Programs</button>
+<button class="filter-chip px-5 py-1.5 text-sm font-medium rounded-[22px] hover:bg-gray-100" id="filter-inpatient" onclick="filterPrograms('inpatient')">Inpatient</button>
+<button class="filter-chip px-5 py-1.5 text-sm font-medium rounded-[22px] hover:bg-gray-100" id="filter-outpatient" onclick="filterPrograms('outpatient')">Outpatient</button>
+<button class="filter-chip px-5 py-1.5 text-sm font-medium rounded-[22px] hover:bg-gray-100" id="filter-daycare" onclick="filterPrograms('daycare')">Day Care</button>
+</div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="programs-grid">
+<!-- Populated by JS -->
+</div>
+</section>
+<!-- TECHNOLOGY + 3D EQUIPMENT GALLERY -->
+<section class="bg-white border-y py-16" id="technology">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="max-w-2xl mb-10">
+<div class="rehab-pill mb-3">INDIA’S FIRST-OF-ITS-KIND</div>
+<h2 class="text-5xl font-bold tracking-tighter wellknox-green">Advanced Robotic &amp; Aquatherapy Technology</h2>
+<p class="mt-3 text-gray-600">State-of-the-art equipment imported and developed to deliver precise, measurable recovery outcomes.</p>
+</div>
+<div class="grid lg:grid-cols-12 gap-8">
+<!-- 3D Equipment Scene -->
+<div class="lg:col-span-7">
+<div class="three-container p-2 bg-[#0F172A] rounded-3xl">
+<canvas class="w-full rounded-[22px] interactive-3d" height="560" id="equipment-canvas" width="900"></canvas>
+</div>
+<div class="flex items-center justify-between mt-3 px-1 text-xs text-gray-500">
+<div>Drag to explore • Click equipment for clinical details</div>
+<button class="flex items-center gap-x-1.5 text-[#0A5C36] hover:underline" onclick="resetEquipmentCamera()">
+<i class="fa-solid fa-undo text-xs"></i> <span class="font-medium">Reset camera</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-5">
+<div class="bg-white border border-gray-200 rounded-3xl p-7 h-full" id="equipment-panel">
+<div class="text-center py-8">
+<i class="fa-solid fa-robot text-5xl text-gray-200 mb-4"></i>
+<h4 class="font-semibold text-xl">Interactive Equipment Explorer</h4>
+<p class="text-sm text-gray-500 mt-2 max-w-xs mx-auto">Click any object in the 3D scene to view detailed specifications, clinical benefits, and request a live demonstration.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- LONG-TERM ICU + 3D SCENE -->
+<section class="max-w-screen-2xl mx-auto px-8 py-16" id="icu">
+<div class="grid lg:grid-cols-12 gap-x-10 items-start">
+<div class="lg:col-span-5">
+<div class="sticky top-8">
+<div class="rehab-pill mb-3">CRITICAL CARE EXCELLENCE</div>
+<h2 class="text-5xl font-bold tracking-tighter wellknox-green mb-4">India’s First Long-Term ICU for Rehabilitation</h2>
+<div class="prose prose-sm text-gray-600">
+<p>An extension of medical rehab for complex, medically sick patients requiring prolonged ventilator support, high oxygen, and continuous critical care supervision.</p>
+</div>
+<div class="mt-8 space-y-6">
+<div class="flex gap-4">
+<div class="w-9 h-9 flex-shrink-0 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center">
+<i class="fa-solid fa-bed-pulse"></i>
+</div>
+<div>
+<div class="font-semibold">50 Long-Term ICU Beds</div>
+<div class="text-sm text-gray-600">Across 5 centers • Planned as per NABH norms</div>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-9 h-9 flex-shrink-0 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center">
+<i class="fa-solid fa-lungs"></i>
+</div>
+<div>
+<div class="font-semibold">14 Invasive Ventilators</div>
+<div class="text-sm text-gray-600">1 ventilator for every 1.5 beds — unique in Indian rehab</div>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-9 h-9 flex-shrink-0 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center">
+<i class="fa-solid fa-tint"></i>
+</div>
+<div>
+<div class="font-semibold">On-site Haemodialysis</div>
+<div class="text-sm text-gray-600">Only rehab center in India with dialysis facility for critical care patients</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3D ICU Scene -->
+<div class="lg:col-span-7 mt-10 lg:mt-0">
+<div class="three-container p-2 bg-[#0F172A] rounded-3xl">
+<canvas class="w-full rounded-[22px] interactive-3d" height="520" id="icu-canvas" width="820"></canvas>
+</div>
+<div class="mt-3 flex justify-between text-xs px-2 text-gray-500">
+<div>Click on bed, ventilator or monitor for details</div>
+<button class="font-medium text-[#0A5C36]" onclick="resetICUCamera()">Reset View</button>
+</div>
+</div>
+</div>
+</section>
+<!-- TEAM -->
+<section class="bg-white border-y py-16">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="max-w-2xl mb-10">
+<div class="rehab-pill mb-3">EXPERT TEAM</div>
+<h2 class="text-5xl font-bold tracking-tighter wellknox-green">India’s Best &amp; Most Experienced Rehab Team</h2>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Doctors -->
+<div class="premium-card bg-white border border-gray-100 p-7 rounded-3xl">
+<div class="text-emerald-700 mb-4"><i class="fa-solid fa-user-md text-3xl"></i></div>
+<h4 class="font-semibold text-xl mb-3">Doctors</h4>
+<ul class="text-sm space-y-1.5 text-gray-600">
+<li>• General Physicians</li>
+<li>• Critical Care Physicians</li>
+<li>• Specialists on Call</li>
+</ul>
+</div>
+<div class="premium-card bg-white border border-gray-100 p-7 rounded-3xl">
+<div class="text-emerald-700 mb-4"><i class="fa-solid fa-user-nurse text-3xl"></i></div>
+<h4 class="font-semibold text-xl mb-3">Nurses</h4>
+<ul class="text-sm space-y-1.5 text-gray-600">
+<li>• ICU Nurses</li>
+<li>• Rehabilitation Nurses</li>
+</ul>
+</div>
+<div class="premium-card bg-white border border-gray-100 p-7 rounded-3xl">
+<div class="text-emerald-700 mb-4"><i class="fa-solid fa-hands-helping text-3xl"></i></div>
+<h4 class="font-semibold text-xl mb-3">Rehab Therapists</h4>
+<ul class="text-sm space-y-1.5 text-gray-600">
+<li>• Physiotherapists</li>
+<li>• Speech &amp; Occupational Therapists</li>
+<li>• Respiratory Therapists</li>
+<li>• Clinical Psychologists &amp; Nutritionists</li>
+</ul>
+</div>
+<div class="premium-card bg-white border border-gray-100 p-7 rounded-3xl">
+<div class="text-emerald-700 mb-4"><i class="fa-solid fa-child text-3xl"></i></div>
+<h4 class="font-semibold text-xl mb-3">Paediatric &amp; Holistic</h4>
+<ul class="text-sm space-y-1.5 text-gray-600">
+<li>• Paediatric Physiotherapists</li>
+<li>• Early Intervention Therapists</li>
+<li>• Behavioral Therapists &amp; Special Educators</li>
+<li>• Yoga &amp; Ayurvedic Therapists</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- AWARDS -->
+<section class="max-w-screen-2xl mx-auto px-8 py-16">
+<div class="text-center mb-10">
+<div class="rehab-pill inline-block mb-3">RECOGNIZED NATIONALLY</div>
+<h2 class="text-4xl font-bold tracking-tighter wellknox-green">Awards &amp; Recognition</h2>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+<div class="bg-white border border-gray-100 p-6 rounded-3xl">
+<div class="flex gap-3">
+<i class="fa-solid fa-trophy text-[#C9A227] text-3xl mt-0.5"></i>
+<div>
+<div class="font-semibold">Best Hospital in Rehabilitation</div>
+<div class="text-sm text-gray-500">Healthcare Achievers Awards — Times of India</div>
+</div>
+</div>
+</div>
+<div class="bg-white border border-gray-100 p-6 rounded-3xl">
+<div class="flex gap-3">
+<i class="fa-solid fa-trophy text-[#C9A227] text-3xl mt-0.5"></i>
+<div>
+<div class="font-semibold">Best Transitional Care Center Pan India</div>
+<div class="text-sm text-gray-500">Business Tycoon Awards 2022</div>
+</div>
+</div>
+</div>
+<div class="bg-white border border-gray-100 p-6 rounded-3xl">
+<div class="flex gap-3">
+<i class="fa-solid fa-trophy text-[#C9A227] text-3xl mt-0.5"></i>
+<div>
+<div class="font-semibold">Best Medical Rehab Center</div>
+<div class="text-sm text-gray-500">Health &amp; Medicine Icons Awards 2022</div>
+</div>
+</div>
+</div>
+<div class="bg-white border border-gray-100 p-6 rounded-3xl">
+<div class="flex gap-3">
+<i class="fa-solid fa-trophy text-[#C9A227] text-3xl mt-0.5"></i>
+<div>
+<div class="font-semibold">Best Entrepreneur in Healthcare Sector</div>
+<div class="text-sm text-gray-500">Global Business Awards 2022</div>
+</div>
+</div>
+</div>
+<div class="bg-white border border-gray-100 p-6 rounded-3xl">
+<div class="flex gap-3">
+<i class="fa-solid fa-trophy text-[#C9A227] text-3xl mt-0.5"></i>
+<div>
+<div class="font-semibold">Comprehensive Best Medical Rehabilitation Center</div>
+<div class="text-sm text-gray-500">Business Mint Awards 2023</div>
+</div>
+</div>
+</div>
+<div class="bg-white border border-gray-100 p-6 rounded-3xl">
+<div class="flex gap-3">
+<i class="fa-solid fa-trophy text-[#C9A227] text-3xl mt-0.5"></i>
+<div>
+<div class="font-semibold">India’s Outstanding Rehabilitation Center</div>
+<div class="text-sm text-gray-500">Rashtriya Gaurav Awards 2023</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- LOCATIONS + 3D EXPLORER -->
+<section class="bg-white border-y py-16" id="locations">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="flex justify-between items-end mb-8">
+<div>
+<div class="rehab-pill mb-3">5 CENTERS IN HYDERABAD</div>
+<h2 class="text-5xl font-bold tracking-tighter wellknox-green">Our Presence Across the City</h2>
+</div>
+<button class="hidden lg:block text-sm px-5 py-2 border rounded-3xl hover:bg-gray-50" onclick="resetLocationsCamera()">Reset 3D View</button>
+</div>
+<div class="grid lg:grid-cols-12 gap-8">
+<div class="lg:col-span-7">
+<div class="three-container p-2 bg-[#0F172A] rounded-3xl">
+<canvas class="w-full rounded-[22px] interactive-3d" height="480" id="locations-canvas" width="820"></canvas>
+</div>
+</div>
+<div class="lg:col-span-5 space-y-4">
+<div class="location-card cursor-pointer p-5 border border-gray-200 hover:border-[#0A5C36] rounded-3xl flex gap-4 transition-all" onclick="selectLocation(0)">
+<div class="w-8 h-8 flex-shrink-0 mt-1"><i class="fa-solid fa-hospital text-[#0A5C36] text-2xl"></i></div>
+<div>
+<div class="font-semibold">Hi-Tech City</div>
+<div class="text-xs text-gray-500">Shilparamam Rd, Hi-Tech City, Hyderabad</div>
+</div>
+</div>
+<div class="location-card cursor-pointer p-5 border border-gray-200 hover:border-[#0A5C36] rounded-3xl flex gap-4 transition-all" onclick="selectLocation(1)">
+<div class="w-8 h-8 flex-shrink-0 mt-1"><i class="fa-solid fa-hospital text-[#0A5C36] text-2xl"></i></div>
+<div>
+<div class="font-semibold">Banjara Hills</div>
+<div class="text-xs text-gray-500">Road No. 10, Banjara Hills, Hyderabad 500034</div>
+</div>
+</div>
+<div class="location-card cursor-pointer p-5 border border-gray-200 hover:border-[#0A5C36] rounded-3xl flex gap-4 transition-all" onclick="selectLocation(2)">
+<div class="w-8 h-8 flex-shrink-0 mt-1"><i class="fa-solid fa-hospital text-[#0A5C36] text-2xl"></i></div>
+<div>
+<div class="font-semibold">L.B. Nagar</div>
+<div class="text-xs text-gray-500">Nogole Main Road, L.B. Nagar, Hyderabad</div>
+</div>
+</div>
+<div class="location-card cursor-pointer p-5 border border-gray-200 hover:border-[#0A5C36] rounded-3xl flex gap-4 transition-all" onclick="selectLocation(3)">
+<div class="w-8 h-8 flex-shrink-0 mt-1"><i class="fa-solid fa-hospital text-[#0A5C36] text-2xl"></i></div>
+<div>
+<div class="font-semibold">Kukatpally (KPHB)</div>
+<div class="text-xs text-gray-500">Road No. 1, KPHB Colony, Kukatpally, Hyderabad 500072</div>
+</div>
+</div>
+<div class="location-card cursor-pointer p-5 border border-gray-200 hover:border-[#0A5C36] rounded-3xl flex gap-4 transition-all" onclick="selectLocation(4)">
+<div class="w-8 h-8 flex-shrink-0 mt-1"><i class="fa-solid fa-hospital text-[#0A5C36] text-2xl"></i></div>
+<div>
+<div class="font-semibold">Nanakramguda (Gachibowli)</div>
+<div class="text-xs text-gray-500">Nanakramguda, Gachibowli, Hyderabad</div>
+</div>
+</div>
+<div class="pt-4 text-xs text-gray-500">
+                        Call <a class="font-mono font-semibold text-[#0A5C36]" href="tel:9133560111">91335 60111</a> for directions or to schedule a visit.
+                    </div>
+</div>
+</div>
+</div>
+</section>
+<!-- FINAL CTA / CONTACT -->
+<section class="max-w-screen-2xl mx-auto px-8 py-20">
+<div class="bg-[#0A5C36] text-white rounded-[28px] px-10 py-14 lg:p-16 text-center">
+<h2 class="text-5xl font-bold tracking-tighter mb-4">Ready to begin the recovery journey?</h2>
+<p class="max-w-md mx-auto text-white/80 mb-8">Speak with our care coordinator today. We respond to all enquiries within 2 hours during working hours.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="px-10 py-4 bg-white text-[#0A5C36] font-semibold rounded-3xl text-lg flex items-center justify-center gap-x-3 hover:bg-[#F8FAF9]" onclick="openConsultationModal()">
+<span>Request a Consultation</span>
+</button>
+<a class="px-10 py-4 border border-white/60 hover:bg-white/10 rounded-3xl text-lg font-semibold flex items-center justify-center gap-x-3 transition-colors" href="tel:9133560111">
+<i class="fa-solid fa-phone"></i>
+<span>Call 91335 60111</span>
+</a>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="bg-[#0F172A] text-white/70 text-sm">
+<div class="max-w-screen-2xl mx-auto px-8 pt-14 pb-10">
+<div class="grid md:grid-cols-12 gap-y-10">
+<div class="md:col-span-5">
+<div class="flex items-center gap-x-3 mb-4">
+<div class="w-9 h-9 bg-white/10 rounded-2xl flex items-center justify-center">
+<span class="text-white text-2xl font-bold">W</span>
+</div>
+<div class="font-semibold text-2xl tracking-tighter text-white">wellknox</div>
+</div>
+<div class="text-xs max-w-xs">India’s First &amp; Most Advanced Medical Rehabilitation Center. Restoring independence since 2014.</div>
+</div>
+<div class="md:col-span-3 text-xs space-y-1">
+<div class="font-medium text-white mb-2">Hyderabad Centers</div>
+<div>Hi-Tech City • Banjara Hills • L.B. Nagar</div>
+<div>Kukatpally (KPHB) • Nanakramguda</div>
+</div>
+<div class="md:col-span-4 text-xs">
+<div class="font-medium text-white mb-2">Contact</div>
+<div class="font-mono text-white">+91 91335 60111</div>
+<div class="mt-1">info@wellknox.com • www.wellknox.com</div>
+<div class="mt-4 text-[10px] opacity-60">All clinical information on this site is sourced directly from Wellknox’s official brochure.</div>
+</div>
+</div>
+<div class="border-t border-white/10 mt-12 pt-6 text-[10px] flex flex-col md:flex-row justify-between gap-y-2 opacity-60">
+<div>© 2026 Wellknox Rehab Pro LLP. All rights reserved.</div>
+<div>For illustrative and informational purposes. Please consult our clinical team for personalized medical advice.</div>
+</div>
+</div>
+</footer>
+<!-- CONSULTATION MODAL -->
+<div class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4" id="consultation-modal" onclick="if (event.target.id === 'consultation-modal') closeConsultationModal()">
+<div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden modal" onclick="event.stopImmediatePropagation()">
+<div class="px-8 pt-8 pb-6">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-semibold text-2xl tracking-tight">Request a Consultation</h3>
+<p class="text-sm text-gray-500 mt-1">Our care coordinator will contact you within 2 hours.</p>
+</div>
+<button class="text-gray-400 hover:text-gray-600 text-2xl leading-none" onclick="closeConsultationModal()">×</button>
+</div>
+<form class="mt-8 space-y-5" id="consultation-form" onsubmit="submitConsultationForm(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block text-xs font-medium text-gray-500 mb-1.5">FULL NAME</label>
+<input class="w-full border border-gray-300 focus:border-[#0A5C36] rounded-2xl px-4 py-3 text-sm outline-none" id="form-name" name="name" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-gray-500 mb-1.5">PHONE NUMBER</label>
+<input class="w-full border border-gray-300 focus:border-[#0A5C36] rounded-2xl px-4 py-3 text-sm outline-none" id="form-phone" name="phone" pattern="[0-9]{10}" placeholder="9876543210" required="" type="tel"/>
+</div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block text-xs font-medium text-gray-500 mb-1.5">CENTRE</label>
+<select class="w-full border border-gray-300 focus:border-[#0A5C36] rounded-2xl px-4 py-3 text-sm outline-none" id="form-location" name="centre">
+<option value="">Any convenient center</option>
+<option>Hi-Tech City</option>
+<option>Banjara Hills</option>
+<option>L.B. Nagar</option>
+<option>Kukatpally (KPHB)</option>
+<option>Nanakramguda</option>
+</select>
+</div>
+
+</div>
+<div>
+<label class="block text-xs font-medium text-gray-500 mb-1.5">MEDICAL CONDITION / MESSAGE</label>
+<textarea class="w-full border border-gray-300 focus:border-[#0A5C36] rounded-2xl px-4 py-3 text-sm outline-none resize-y" id="form-message" name="message" rows="3"></textarea>
+</div>
+<button class="w-full py-4 bg-[#0A5C36] hover:bg-[#0F5C3E] active:bg-black transition-colors text-white font-semibold rounded-3xl flex items-center justify-center gap-x-2" type="submit">
+<span>SUBMIT ENQUIRY</span>
+</button>
+<div class="text-[10px] text-center text-gray-400">Your information is kept confidential. We respond within 2 hours.</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Success Modal -->
+<div class="hidden fixed inset-0 bg-black/70 z-[110] flex items-center justify-center p-4" id="success-modal" onclick="if (event.target.id === 'success-modal') closeSuccessModal()">
+<div class="bg-white max-w-md w-full rounded-3xl p-9 text-center modal" onclick="event.stopImmediatePropagation()">
+<div class="mx-auto w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-6">
+<i class="fa-solid fa-check text-4xl"></i>
+</div>
+<h3 class="font-semibold text-2xl tracking-tight">Thank you. Your enquiry has been received.</h3>
+<p class="mt-3 text-gray-600">Our care coordinator will contact you within <span class="font-semibold">2 hours</span> during working hours.</p>
+<div class="mt-8 text-xs bg-gray-50 p-3 rounded-2xl text-left font-mono">
+                Reference: <span class="font-semibold" id="reference-id"></span>
+</div>
+<button class="mt-8 w-full py-3.5 bg-[#0A5C36] text-white text-sm font-semibold rounded-3xl" onclick="closeSuccessModal()">RETURN TO WEBSITE</button>
+</div>
+</div>
+<script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--primary-green', '#0A5C36');
+            
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'serif-custom': ['Playfair Display', 'Georgia', 'serif']
+                        }
+                    }
+                }
+            };
+        }
+
+        // ==================== DATA (100% from brochure) ====================
+        const journeyData = {
+            2014: { 
+                beds: 25, 
+                title: "India’s 1st In-Patient Medical Rehab Facility", 
+                text: "Wellknox started in 2014 as India's 1st In-Patient Medical Rehab facility with 25 beds." 
+            },
+            2018: { 
+                beds: 100, 
+                title: "India’s First Long-Term ICU", 
+                text: "Launched India’s first dedicated long-term ICU for chronic ventilator-dependent patients within a rehab setting." 
+            },
+            2020: { 
+                beds: 150, 
+                title: "India’s First Aquatherapy Program", 
+                text: "Introduced India’s first aqua therapy rehab program with temperature-controlled pool and underwater treadmill." 
+            },
+            2024: { 
+                beds: 200, 
+                title: "Current Capacity", 
+                text: "Grown into India's best and largest Rehab with 200 beds across Hyderabad and expanding soon across India." 
+            },
+            2025: { 
+                beds: 300, 
+                title: "Expansion Phase", 
+                text: "Planned expansion to 300 beds while maintaining clinical excellence and advanced technology leadership." 
+            },
+            2026: { 
+                beds: 400, 
+                title: "Future Vision", 
+                text: "Target of 400 beds as India’s most advanced and largest chain of medical rehabilitation facilities." 
+            }
+        };
+
+        const equipmentData = {
+            'exoskeleton': {
+                name: "Robotic Exo Skeleton Walkbot",
+                description: "World’s leading gait trainer which has been imported from South Korea. Full body Robotic Exoskeleton for advanced gait rehabilitation.",
+                benefit: "Enables precise, repetitive gait training for patients with neurological impairments, stroke, spinal cord injuries and more.",
+                cta: "Request Walkbot Demo"
+            },
+            'aquatherapy': {
+                name: "Aquatherapy",
+                description: "Temperature Controlled pool with Underwater Treadmill and Resistance Training. India’s first dedicated aquatherapy program.",
+                benefit: "Reduces joint load while providing resistance training. Ideal for orthopedic, neurological and post-surgical recovery.",
+                cta: "Request Aquatherapy Session"
+            },
+            'robotic-hand': {
+                name: "Robotic Hand",
+                description: "Advanced robotic upper limb rehabilitation device for fine motor recovery.",
+                benefit: "Supports intensive, task-specific training for hand and arm function restoration.",
+                cta: "Request Robotic Hand Demo"
+            },
+            'balance': {
+                name: "Balance Station",
+                description: "Advanced balance and stability assessment and training platform.",
+                benefit: "Objective measurement and training for fall prevention and postural control.",
+                cta: "Request Balance Assessment"
+            }
+        };
+
+        const programsData = [
+            { id: 1, type: 'inpatient', category: 'Neuro', title: 'Neuro Rehabilitation', desc: 'Stroke, Traumatic Brain Injury, Spinal Cord Injury, Parkinson’s, MS' },
+            { id: 2, type: 'inpatient', category: 'Critical', title: 'Long Term ICU', desc: 'Prolonged ventilator support, complex critical care in rehab setting' },
+            { id: 3, type: 'inpatient', category: 'Post-op', title: 'Post-Operative Rehab', desc: 'Joint replacement, fracture fixation, major surgical recovery' },
+            { id: 4, type: 'inpatient', category: 'Palliative', title: 'Hospice Care', desc: 'Compassionate end-of-life support with dignity' },
+            { id: 5, type: 'outpatient', category: 'Robotics', title: 'Robotic Rehabilitation', desc: 'Walkbot Exoskeleton, Robotic Hand, advanced gait & upper limb training' },
+            { id: 6, type: 'outpatient', category: 'Aqua', title: 'Aquatherapy', desc: 'Temperature-controlled pool with underwater treadmill & resistance jets' },
+            { id: 7, type: 'outpatient', category: 'Pain', title: 'Pain Management', desc: 'Integrated chronic pain rehabilitation program' },
+            { id: 8, type: 'outpatient', category: 'Physio', title: 'Physiotherapy', desc: 'Comprehensive outpatient physiotherapy across all specialities' },
+            { id: 9, type: 'daycare', category: 'Geriatric', title: 'Geriatric – Elderly Care', desc: 'Specialized day care program for seniors focusing on mobility & independence' },
+            { id: 10, type: 'daycare', category: 'Pediatric', title: 'Pediatric – Kiddos', desc: 'Developmental delays, Cerebral Palsy, Autism spectrum rehabilitation' },
+            { id: 11, type: 'daycare', category: 'Lifestyle', title: 'Lifestyle Clinics', desc: 'Wellness and preventive rehabilitation programs' }
+        ];
+
+        const locationsData = [
+            { name: "Hi-Tech City", address: "Shilparamam Rd, Hi-Tech City, Hyderabad", color: "#0A5C36" },
+            { name: "Banjara Hills", address: "Road No. 10, Banjara Hills, Hyderabad 500034", color: "#15803D" },
+            { name: "L.B. Nagar", address: "Nogole Main Road, L.B. Nagar, Hyderabad", color: "#166534" },
+            { name: "Kukatpally (KPHB)", address: "Road No. 1, KPHB Colony, Kukatpally, Hyderabad 500072", color: "#14532D" },
+            { name: "Nanakramguda", address: "Nanakramguda, Gachibowli, Hyderabad", color: "#166534" }
+        ];
+
+        // ==================== 3D SCENES ====================
+        let journeyScene, journeyCamera, journeyRenderer, journeyControls = {};
+        let equipmentScene, equipmentCamera, equipmentRenderer, equipmentControls = {}, equipmentSelected = null;
+        let icuScene, icuCamera, icuRenderer;
+        let locationsScene, locationsCamera, locationsRenderer, locationMarkers = [];
+
+        function createRenderer(canvas) {
+            const renderer = new THREE.WebGLRenderer({ 
+                canvas: canvas, 
+                antialias: true, 
+                alpha: true,
+                powerPreference: "high-performance"
+            });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+            return renderer;
+        }
+
+        function addLights(scene) {
+            const ambient = new THREE.AmbientLight(0xE0E7FF, 0.6);
+            scene.add(ambient);
+            
+            const keyLight = new THREE.DirectionalLight(0xFFFFFF, 0.9);
+            keyLight.position.set(15, 25, 10);
+            scene.add(keyLight);
+            
+            const fillLight = new THREE.DirectionalLight(0xA5B4FC, 0.35);
+            fillLight.position.set(-12, 8, -15);
+            scene.add(fillLight);
+        }
+
+        // ========== 1. JOURNEY 3D SCENE ==========
+        function initJourneyScene() {
+            const canvas = document.getElementById('journey-canvas');
+            if (!canvas || journeyRenderer) return;
+            
+            journeyRenderer = createRenderer(canvas);
+            journeyScene = new THREE.Scene();
+            journeyCamera = new THREE.PerspectiveCamera(52, canvas.clientWidth / canvas.clientHeight, 0.5, 100);
+            
+            addLights(journeyScene);
+            
+            // Ground plane
+            const ground = new THREE.Mesh(
+                new THREE.PlaneGeometry(28, 14),
+                new THREE.MeshPhongMaterial({ color: 0x1E2937, shininess: 5 })
+            );
+            ground.rotation.x = -Math.PI * 0.5;
+            ground.position.y = -0.1;
+            journeyScene.add(ground);
+            
+            // Create pillars
+            const years = [2014, 2018, 2020, 2024, 2025, 2026];
+            const maxBeds = 400;
+            const pillarWidth = 2.2;
+            const spacing = 4.1;
+            const startX = -11;
+            
+            years.forEach((year, i) => {
+                const data = journeyData[year];
+                const height = (data.beds / maxBeds) * 11 + 1.2;
+                
+                const pillarGroup = new THREE.Group();
+                
+                // Main pillar
+                const pillar = new THREE.Mesh(
+                    new THREE.BoxGeometry(pillarWidth, height, pillarWidth),
+                    new THREE.MeshPhongMaterial({ 
+                        color: year <= 2024 ? 0x0A5C36 : 0x166534,
+                        shininess: 18,
+                        flatShading: false
+                    })
+                );
+                pillar.position.y = height / 2;
+                pillar.userData = { year: year, type: 'pillar' };
+                pillarGroup.add(pillar);
+                
+                // Gold accent cap for current/future
+                if (year >= 2024) {
+                    const cap = new THREE.Mesh(
+                        new THREE.BoxGeometry(pillarWidth + 0.15, 0.35, pillarWidth + 0.15),
+                        new THREE.MeshPhongMaterial({ color: 0xC9A227, shininess: 40 })
+                    );
+                    cap.position.y = height + 0.2;
+                    pillarGroup.add(cap);
+                }
+                
+                // Year label base
+                const labelBase = new THREE.Mesh(
+                    new THREE.CylinderGeometry(1.3, 1.3, 0.25, 32),
+                    new THREE.MeshPhongMaterial({ color: 0x334155 })
+                );
+                labelBase.position.y = 0.15;
+                pillarGroup.add(labelBase);
+                
+                pillarGroup.position.x = startX + (i * spacing);
+                pillarGroup.userData = { year: year };
+                
+                journeyScene.add(pillarGroup);
+                
+                // Store reference
+                if (!journeyControls.pillars) journeyControls.pillars = {};
+                journeyControls.pillars[year] = pillarGroup;
+            });
+            
+            // Camera position
+            journeyCamera.position.set(0, 9, 22);
+            journeyCamera.lookAt(0, 4, 0);
+            
+            journeyControls.theta = 0.6;
+            journeyControls.phi = 0.95;
+            journeyControls.radius = 22;
+            journeyControls.target = new THREE.Vector3(0, 4.5, 0);
+            
+            // Raycaster & mouse
+            journeyControls.raycaster = new THREE.Raycaster();
+            journeyControls.mouse = new THREE.Vector2();
+            journeyControls.isDragging = false;
+            journeyControls.previousMouseX = 0;
+            journeyControls.previousMouseY = 0;
+            
+            // Event listeners
+            const onPointerDown = (e) => {
+                journeyControls.isDragging = true;
+                journeyControls.previousMouseX = e.clientX;
+                journeyControls.previousMouseY = e.clientY;
+            };
+            
+            const onPointerUp = (e) => {
+                journeyControls.isDragging = false;
+                
+                // Check for click selection
+                if (Math.abs(e.clientX - journeyControls.previousMouseX) < 8 && 
+                    Math.abs(e.clientY - journeyControls.previousMouseY) < 8) {
+                    handleJourneyClick(e, canvas);
+                }
+            };
+            
+            const onPointerMove = (e) => {
+                if (!journeyControls.isDragging) return;
+                
+                const deltaX = e.clientX - journeyControls.previousMouseX;
+                const deltaY = e.clientY - journeyControls.previousMouseY;
+                
+                journeyControls.theta -= deltaX * 0.0045;
+                journeyControls.phi = Math.max(0.35, Math.min(1.55, journeyControls.phi - deltaY * 0.004));
+                
+                updateJourneyCamera();
+                
+                journeyControls.previousMouseX = e.clientX;
+                journeyControls.previousMouseY = e.clientY;
+            };
+            
+            const onWheel = (e) => {
+                e.preventDefault();
+                journeyControls.radius = Math.max(9, Math.min(38, journeyControls.radius + e.deltaY * 0.035));
+                updateJourneyCamera();
+            };
+            
+            canvas.addEventListener('pointerdown', onPointerDown);
+            window.addEventListener('pointerup', onPointerUp);
+            canvas.addEventListener('pointermove', onPointerMove);
+            canvas.addEventListener('wheel', onWheel, { passive: false });
+            
+            // Touch support
+            let touchStartX = 0, touchStartY = 0;
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    journeyControls.isDragging = true;
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                }
+            });
+            
+            canvas.addEventListener('touchend', (e) => {
+                journeyControls.isDragging = false;
+            });
+            
+            canvas.addEventListener('touchmove', (e) => {
+                if (!journeyControls.isDragging || e.touches.length !== 1) return;
+                e.preventDefault();
+                
+                const deltaX = e.touches[0].clientX - touchStartX;
+                const deltaY = e.touches[0].clientY - touchStartY;
+                
+                journeyControls.theta -= deltaX * 0.005;
+                journeyControls.phi = Math.max(0.35, Math.min(1.55, journeyControls.phi - deltaY * 0.005));
+                
+                updateJourneyCamera();
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            });
+            
+            // Initial render
+            updateJourneyCamera();
+            animateJourney();
+            
+            // Resize handler
+            window.addEventListener('resize', () => {
+                if (!journeyRenderer || !journeyCamera) return;
+                journeyCamera.aspect = canvas.clientWidth / canvas.clientHeight;
+                journeyCamera.updateProjectionMatrix();
+                journeyRenderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+            });
+        }
+        
+        function updateJourneyCamera() {
+            if (!journeyCamera) return;
+            const x = journeyControls.radius * Math.sin(journeyControls.phi) * Math.cos(journeyControls.theta);
+            const z = journeyControls.radius * Math.sin(journeyControls.phi) * Math.sin(journeyControls.theta);
+            const y = journeyControls.radius * Math.cos(journeyControls.phi) * 0.6 + 3;
+            
+            journeyCamera.position.set(x, y, z);
+            journeyCamera.lookAt(journeyControls.target);
+        }
+        
+        function animateJourney() {
+            if (!journeyRenderer || !journeyScene || !journeyCamera) return;
+            requestAnimationFrame(animateJourney);
+            
+            // Gentle idle animation on pillars
+            if (journeyControls.pillars) {
+                Object.keys(journeyControls.pillars).forEach(year => {
+                    const pillar = journeyControls.pillars[year];
+                    if (pillar) {
+                        pillar.position.y = Math.sin(Date.now() * 0.0008 + parseInt(year)) * 0.08;
+                    }
+                });
+            }
+            
+            journeyRenderer.render(journeyScene, journeyCamera);
+        }
+        
+        function handleJourneyClick(event, canvas) {
+            const rect = canvas.getBoundingClientRect();
+            journeyControls.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            journeyControls.mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+            
+            journeyControls.raycaster.setFromCamera(journeyControls.mouse, journeyCamera);
+            
+            const intersects = journeyControls.raycaster.intersectObjects(journeyScene.children, true);
+            
+            for (let intersect of intersects) {
+                if (intersect.object.userData && intersect.object.userData.year) {
+                    const year = intersect.object.userData.year;
+                    selectJourneyYear(year);
+                    return;
+                }
+            }
+        }
+        
+        function selectJourneyYear(year) {
+            const data = journeyData[year];
+            if (!data) return;
+            
+            // Highlight pillar
+            if (journeyControls.pillars && journeyControls.pillars[year]) {
+                const pillarGroup = journeyControls.pillars[year];
+                
+                // Reset all
+                Object.values(journeyControls.pillars).forEach(g => {
+                    g.children.forEach(child => {
+                        if (child.material && child.material.emissive) child.material.emissive.setHex(0x000000);
+                    });
+                });
+                
+                // Highlight selected
+                pillarGroup.children.forEach(child => {
+                    if (child.material && child.material.emissive) {
+                        child.material.emissive.setHex(0x334155);
+                    }
+                });
+                
+                // Fly camera to pillar
+                const targetPos = pillarGroup.position.clone();
+                targetPos.y = 6;
+                
+                journeyControls.target.lerp(targetPos, 0.6);
+                journeyControls.radius = 11;
+                journeyControls.phi = 0.75;
+                journeyControls.theta = Math.atan2(targetPos.z, targetPos.x) || 0.6;
+                
+                updateJourneyCamera();
+            }
+            
+            // Show modal
+            showJourneyModal(year, data);
+        }
+        
+        function showJourneyModal(year, data) {
+            const modalHTML = `
+                <div onclick="this.remove()" class="fixed inset-0 bg-black/70 z-[120] flex items-center justify-center p-6">
+                    <div onclick="event.stopImmediatePropagation()" class="bg-white max-w-md w-full rounded-3xl overflow-hidden modal">
+                        <div class="px-8 pt-8 pb-7">
+                            <div class="flex justify-between">
+                                <div>
+                                    <div class="text-xs text-emerald-600 font-mono tracking-widest">${year}</div>
+                                    <div class="font-bold text-3xl tracking-tighter text-[#0A5C36]">${data.beds} BEDS</div>
+                                </div>
+                                <button onclick="event.target.closest('.fixed').remove()" class="text-3xl leading-none text-gray-300 hover:text-gray-500">&times;</button>
+                            </div>
+                            
+                            <h3 class="font-semibold text-xl mt-5 mb-3">${data.title}</h3>
+                            <p class="text-gray-600 leading-relaxed">${data.text}</p>
+                            
+                            <div class="mt-8 pt-6 border-t flex gap-3">
+                                <button onclick="event.target.closest('.fixed').remove(); openConsultationModal()" 
+                                        class="flex-1 py-3.5 bg-[#0A5C36] text-white text-sm font-semibold rounded-3xl">REQUEST CONSULTATION</button>
+                                <button onclick="event.target.closest('.fixed').remove()" 
+                                        class="flex-1 py-3.5 border text-sm font-semibold rounded-3xl">CLOSE</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+        
+        function resetJourneyCamera() {
+            if (!journeyCamera || !journeyControls) return;
+            journeyControls.radius = 22;
+            journeyControls.theta = 0.6;
+            journeyControls.phi = 0.95;
+            journeyControls.target.set(0, 4.5, 0);
+            updateJourneyCamera();
+        }
+
+        // ========== 2. EQUIPMENT 3D SCENE ==========
+        function initEquipmentScene() {
+            const canvas = document.getElementById('equipment-canvas');
+            if (!canvas || equipmentRenderer) return;
+            
+            equipmentRenderer = createRenderer(canvas);
+            equipmentScene = new THREE.Scene();
+            equipmentCamera = new THREE.PerspectiveCamera(48, canvas.clientWidth / canvas.clientHeight, 0.8, 80);
+            
+            addLights(equipmentScene);
+            
+            // Central platform
+            const platform = new THREE.Mesh(
+                new THREE.CylinderGeometry(7.5, 7.8, 0.6, 48),
+                new THREE.MeshPhongMaterial({ color: 0x334155, shininess: 12 })
+            );
+            platform.position.y = 0.3;
+            equipmentScene.add(platform);
+            
+            // === EXOSKELETON (procedural) ===
+            const exoGroup = new THREE.Group();
+            exoGroup.userData = { id: 'exoskeleton', type: 'equipment' };
+            
+            // Base
+            const base = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.6, 2.2), new THREE.MeshPhongMaterial({ color: 0x475569 }));
+            base.position.y = 0.4;
+            exoGroup.add(base);
+            
+            // Torso
+            const torso = new THREE.Mesh(new THREE.BoxGeometry(1.6, 3.2, 1.1), new THREE.MeshPhongMaterial({ color: 0x64748B, shininess: 22 }));
+            torso.position.set(0, 2.8, 0);
+            exoGroup.add(torso);
+            
+            // Head
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 24), new THREE.MeshPhongMaterial({ color: 0x475569 }));
+            head.position.set(0, 4.6, 0);
+            exoGroup.add(head);
+            
+            // Left leg
+            const leftThigh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 2.1, 16), new THREE.MeshPhongMaterial({ color: 0x0A5C36 }));
+            leftThigh.position.set(-0.65, 1.5, 0);
+            exoGroup.add(leftThigh);
+            
+            const leftShin = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.2, 2.0, 16), new THREE.MeshPhongMaterial({ color: 0x166534 }));
+            leftShin.position.set(-0.65, -0.3, 0);
+            exoGroup.add(leftShin);
+            
+            // Right leg
+            const rightThigh = leftThigh.clone();
+            rightThigh.position.x = 0.65;
+            exoGroup.add(rightThigh);
+            
+            const rightShin = leftShin.clone();
+            rightShin.position.x = 0.65;
+            exoGroup.add(rightShin);
+            
+            // Arms
+            const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.15, 2.4, 12), new THREE.MeshPhongMaterial({ color: 0x64748B }));
+            leftArm.position.set(-1.5, 3.1, 0);
+            leftArm.rotation.z = 0.6;
+            exoGroup.add(leftArm);
+            
+            const rightArm = leftArm.clone();
+            rightArm.position.x = 1.5;
+            rightArm.rotation.z = -0.6;
+            exoGroup.add(rightArm);
+            
+            exoGroup.position.set(-4.5, 1.8, 1);
+            equipmentScene.add(exoGroup);
+            equipmentControls.exo = exoGroup;
+            
+            // === AQUATHERAPY POOL ===
+            const aquaGroup = new THREE.Group();
+            aquaGroup.userData = { id: 'aquatherapy', type: 'equipment' };
+            
+            // Pool base
+            const poolBase = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.8, 4.2), new THREE.MeshPhongMaterial({ color: 0x1E40AF, shininess: 35 }));
+            poolBase.position.y = 0.5;
+            aquaGroup.add(poolBase);
+            
+            // Water surface
+            const water = new THREE.Mesh(
+                new THREE.PlaneGeometry(5.1, 3.8),
+                new THREE.MeshPhongMaterial({ color: 0x60A5FA, transparent: true, opacity: 0.65, shininess: 80 })
+            );
+            water.rotation.x = -Math.PI * 0.5;
+            water.position.y = 1.1;
+            aquaGroup.add(water);
+            
+            // Simple patient figure in pool
+            const patient = new THREE.Group();
+            const pBody = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 1.4, 12), new THREE.MeshPhongMaterial({ color: 0xF1E7D2 }));
+            pBody.position.y = 1.6;
+            patient.add(pBody);
+            
+            const pHead = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), new THREE.MeshPhongMaterial({ color: 0xE0C9A6 }));
+            pHead.position.y = 2.6;
+            patient.add(pHead);
+            
+            aquaGroup.add(patient);
+            aquaGroup.position.set(4.2, 0.6, -0.5);
+            equipmentScene.add(aquaGroup);
+            equipmentControls.aqua = aquaGroup;
+            
+            // Additional small devices
+            const devices = [
+                { id: 'robotic-hand', pos: [-2.8, 1.8, -4.5], color: 0x475569 },
+                { id: 'balance', pos: [3.5, 1.8, 4.2], color: 0x334155 }
+            ];
+            
+            devices.forEach(dev => {
+                const d = new THREE.Mesh(
+                    new THREE.BoxGeometry(1.6, 1.4, 1.6),
+                    new THREE.MeshPhongMaterial({ color: dev.color, shininess: 15 })
+                );
+                d.position.set(dev.pos[0], dev.pos[1], dev.pos[2]);
+                d.userData = { id: dev.id, type: 'equipment' };
+                equipmentScene.add(d);
+            });
+            
+            equipmentCamera.position.set(0, 11, 19);
+            equipmentCamera.lookAt(0, 3, 0);
+            
+            equipmentControls.raycaster = new THREE.Raycaster();
+            equipmentControls.mouse = new THREE.Vector2();
+            equipmentControls.isDragging = false;
+            equipmentControls.prevX = 0;
+            equipmentControls.prevY = 0;
+            equipmentControls.theta = 0.3;
+            equipmentControls.phi = 0.85;
+            equipmentControls.radius = 19;
+            equipmentControls.target = new THREE.Vector3(0, 3.5, 0);
+            
+            // Events
+            const handlePointerDown = (e) => { equipmentControls.isDragging = true; equipmentControls.prevX = e.clientX; equipmentControls.prevY = e.clientY; };
+            const handlePointerUp = (e) => {
+                equipmentControls.isDragging = false;
+                if (Math.abs(e.clientX - equipmentControls.prevX) < 6 && Math.abs(e.clientY - equipmentControls.prevY) < 6) {
+                    handleEquipmentClick(e, canvas);
+                }
+            };
+            const handlePointerMove = (e) => {
+                if (!equipmentControls.isDragging) return;
+                const dx = e.clientX - equipmentControls.prevX;
+                const dy = e.clientY - equipmentControls.prevY;
+                equipmentControls.theta -= dx * 0.0038;
+                equipmentControls.phi = Math.max(0.4, Math.min(1.35, equipmentControls.phi - dy * 0.0035));
+                updateEquipmentCamera();
+                equipmentControls.prevX = e.clientX;
+                equipmentControls.prevY = e.clientY;
+            };
+            
+            canvas.addEventListener('pointerdown', handlePointerDown);
+            window.addEventListener('pointerup', handlePointerUp);
+            canvas.addEventListener('pointermove', handlePointerMove);
+            canvas.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                equipmentControls.radius = Math.max(8, Math.min(32, equipmentControls.radius + e.deltaY * 0.028));
+                updateEquipmentCamera();
+            }, { passive: false });
+            
+            updateEquipmentCamera();
+            animateEquipment();
+            
+            window.addEventListener('resize', () => {
+                if (!equipmentRenderer) return;
+                equipmentCamera.aspect = canvas.clientWidth / canvas.clientHeight;
+                equipmentCamera.updateProjectionMatrix();
+                equipmentRenderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+            });
+        }
+        
+        function updateEquipmentCamera() {
+            if (!equipmentCamera) return;
+            const x = equipmentControls.radius * Math.sin(equipmentControls.phi) * Math.cos(equipmentControls.theta);
+            const z = equipmentControls.radius * Math.sin(equipmentControls.phi) * Math.sin(equipmentControls.theta);
+            const y = equipmentControls.radius * Math.cos(equipmentControls.phi) * 0.55 + 4.5;
+            equipmentCamera.position.set(x, y, z);
+            equipmentCamera.lookAt(equipmentControls.target);
+        }
+        
+        function animateEquipment() {
+            if (!equipmentRenderer || !equipmentScene || !equipmentCamera) return;
+            requestAnimationFrame(animateEquipment);
+            
+            // Gentle animation on exoskeleton legs
+            if (equipmentControls.exo) {
+                const time = Date.now() * 0.0012;
+                equipmentControls.exo.children.forEach((child, idx) => {
+                    if (child.geometry && child.geometry.type === 'CylinderGeometry' && idx > 3) {
+                        child.rotation.x = Math.sin(time + idx) * 0.18;
+                    }
+                });
+            }
+            
+            // Water bobbing
+            if (equipmentControls.aqua) {
+                equipmentControls.aqua.position.y = 0.6 + Math.sin(Date.now() * 0.0015) * 0.06;
+            }
+            
+            equipmentRenderer.render(equipmentScene, equipmentCamera);
+        }
+        
+        function handleEquipmentClick(event, canvas) {
+            const rect = canvas.getBoundingClientRect();
+            equipmentControls.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            equipmentControls.mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+            
+            equipmentControls.raycaster.setFromCamera(equipmentControls.mouse, equipmentCamera);
+            const intersects = equipmentControls.raycaster.intersectObjects(equipmentScene.children, true);
+            
+            for (let hit of intersects) {
+                let obj = hit.object;
+                while (obj && (!obj.userData || !obj.userData.id)) {
+                    obj = obj.parent;
+                }
+                if (obj && obj.userData && obj.userData.id && equipmentData[obj.userData.id]) {
+                    selectEquipment(obj.userData.id, obj);
+                    return;
+                }
+            }
+        }
+        
+        function selectEquipment(id, mesh) {
+            const panel = document.getElementById('equipment-panel');
+            const data = equipmentData[id];
+            if (!data || !panel) return;
+            
+            equipmentSelected = id;
+            
+            panel.innerHTML = `
+                <div class="flex justify-between items-start mb-5">
+                    <div>
+                        <div class="text-xs tracking-widest text-emerald-600 font-medium">ADVANCED TECHNOLOGY</div>
+                        <h4 class="font-bold text-2xl tracking-tight mt-1">${data.name}</h4>
+                    </div>
+                    <button onclick="requestEquipmentDemo('${id}')" class="text-xs px-4 h-8 flex items-center bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-2xl">REQUEST DEMO</button>
+                </div>
+                
+                <div class="text-sm leading-relaxed text-gray-600 mb-6">${data.description}</div>
+                
+                <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 mb-5">
+                    <div class="text-xs font-semibold text-emerald-700 mb-1">CLINICAL BENEFIT</div>
+                    <div class="text-sm">${data.benefit}</div>
+                </div>
+                
+                <div class="text-[10px] text-gray-400">Click other objects in the 3D scene to explore more equipment.</div>
+            `;
+            
+            // Highlight effect
+            if (mesh) {
+                mesh.scale.set(1.08, 1.08, 1.08);
+                setTimeout(() => {
+                    if (mesh && mesh.scale) mesh.scale.set(1, 1, 1);
+                }, 650);
+            }
+        }
+        
+        function requestEquipmentDemo(id) {
+            closeAllModals();
+            const data = equipmentData[id];
+            openConsultationModal(data.name);
+        }
+        
+        function resetEquipmentCamera() {
+            if (!equipmentCamera || !equipmentControls) return;
+            equipmentControls.radius = 19;
+            equipmentControls.theta = 0.3;
+            equipmentControls.phi = 0.85;
+            equipmentControls.target.set(0, 3.5, 0);
+            updateEquipmentCamera();
+        }
+
+        // ========== 3. ICU 3D SCENE ==========
+        function initICUScene() {
+            const canvas = document.getElementById('icu-canvas');
+            if (!canvas || icuRenderer) return;
+            
+            icuRenderer = createRenderer(canvas);
+            icuScene = new THREE.Scene();
+            icuCamera = new THREE.PerspectiveCamera(50, canvas.clientWidth / canvas.clientHeight, 1, 60);
+            
+            addLights(icuScene);
+            
+            // Floor
+            const floor = new THREE.Mesh(new THREE.PlaneGeometry(22, 16), new THREE.MeshPhongMaterial({ color: 0x1E2937 }));
+            floor.rotation.x = -Math.PI * 0.5;
+            floor.position.y = 0;
+            icuScene.add(floor);
+            
+            // ICU Bed
+            const bedGroup = new THREE.Group();
+            bedGroup.userData = { id: 'bed', type: 'icu' };
+            
+            // Bed frame
+            const bedFrame = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.55, 2.3), new THREE.MeshPhongMaterial({ color: 0x475569 }));
+            bedFrame.position.set(0, 1.1, 0);
+            bedGroup.add(bedFrame);
+            
+            // Mattress
+            const mattress = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.5, 2.1), new THREE.MeshPhongMaterial({ color: 0x64748B }));
+            mattress.position.set(0, 1.6, 0);
+            bedGroup.add(mattress);
+            
+            // Pillow
+            const pillow = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.45, 1.6), new THREE.MeshPhongMaterial({ color: 0xE0E7FF }));
+            pillow.position.set(-1.1, 1.85, 0);
+            bedGroup.add(pillow);
+            
+            bedGroup.position.set(-3.5, 0, 1);
+            icuScene.add(bedGroup);
+            
+            // Ventilator
+            const ventGroup = new THREE.Group();
+            ventGroup.userData = { id: 'ventilator', type: 'icu' };
+            
+            const ventBody = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.8, 0.9), new THREE.MeshPhongMaterial({ color: 0x334155 }));
+            ventBody.position.y = 1.6;
+            ventGroup.add(ventBody);
+            
+            // Screen
+            const screen = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.7, 0.15), new THREE.MeshPhongMaterial({ color: 0x0F172A }));
+            screen.position.set(0, 2.7, 0.6);
+            ventGroup.add(screen);
+            
+            // Tube
+            const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.8, 8), new THREE.MeshPhongMaterial({ color: 0x94A3B8 }));
+            tube.position.set(0.6, 1.8, 1.2);
+            tube.rotation.z = 1.2;
+            ventGroup.add(tube);
+            
+            ventGroup.position.set(2.8, 0, -1.5);
+            icuScene.add(ventGroup);
+            
+            // Monitor stand
+            const monitorStand = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 3.2, 12), new THREE.MeshPhongMaterial({ color: 0x475569 }));
+            monitorStand.position.set(-5.5, 1.8, -2);
+            icuScene.add(monitorStand);
+            
+            const monitor = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.1, 0.25), new THREE.MeshPhongMaterial({ color: 0x1E2937 }));
+            monitor.position.set(-5.5, 3.6, -2);
+            icuScene.add(monitor);
+            
+            icuCamera.position.set(4, 8, 16);
+            icuCamera.lookAt(-1, 2.5, 0);
+            
+            icuControls = {
+                theta: 0.35,
+                phi: 0.72,
+                radius: 16,
+                target: new THREE.Vector3(-1, 2.5, 0),
+                raycaster: new THREE.Raycaster(),
+                mouse: new THREE.Vector2(),
+                isDragging: false,
+                prevX: 0,
+                prevY: 0
+            };
+            
+            const icuPointerDown = (e) => { icuControls.isDragging = true; icuControls.prevX = e.clientX; icuControls.prevY = e.clientY; };
+            const icuPointerUp = (e) => {
+                icuControls.isDragging = false;
+                if (Math.abs(e.clientX - icuControls.prevX) < 7 && Math.abs(e.clientY - icuControls.prevY) < 7) {
+                    handleICUClick(e, canvas);
+                }
+            };
+            const icuPointerMove = (e) => {
+                if (!icuControls.isDragging) return;
+                const dx = e.clientX - icuControls.prevX;
+                const dy = e.clientY - icuControls.prevY;
+                icuControls.theta -= dx * 0.004;
+                icuControls.phi = Math.max(0.35, Math.min(1.4, icuControls.phi - dy * 0.0038));
+                updateICUCamera();
+                icuControls.prevX = e.clientX;
+                icuControls.prevY = e.clientY;
+            };
+            
+            canvas.addEventListener('pointerdown', icuPointerDown);
+            window.addEventListener('pointerup', icuPointerUp);
+            canvas.addEventListener('pointermove', icuPointerMove);
+            canvas.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                icuControls.radius = Math.max(7, Math.min(28, icuControls.radius + e.deltaY * 0.03));
+                updateICUCamera();
+            }, { passive: false });
+            
+            updateICUCamera();
+            animateICU();
+            
+            window.addEventListener('resize', () => {
+                if (!icuRenderer) return;
+                icuCamera.aspect = canvas.clientWidth / canvas.clientHeight;
+                icuCamera.updateProjectionMatrix();
+                icuRenderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+            });
+        }
+        
+        function updateICUCamera() {
+            if (!icuCamera) return;
+            const x = icuControls.radius * Math.sin(icuControls.phi) * Math.cos(icuControls.theta);
+            const z = icuControls.radius * Math.sin(icuControls.phi) * Math.sin(icuControls.theta);
+            const y = icuControls.radius * Math.cos(icuControls.phi) * 0.45 + 5.5;
+            icuCamera.position.set(x, y, z);
+            icuCamera.lookAt(icuControls.target);
+        }
+        
+        function animateICU() {
+            if (!icuRenderer || !icuScene || !icuCamera) return;
+            requestAnimationFrame(animateICU);
+            
+            // Subtle ventilator animation
+            icuScene.children.forEach(child => {
+                if (child.userData && child.userData.id === 'ventilator') {
+                    child.position.y = 0 + Math.sin(Date.now() * 0.0018) * 0.04;
+                }
+            });
+            
+            icuRenderer.render(icuScene, icuCamera);
+        }
+        
+        function handleICUClick(event, canvas) {
+            const rect = canvas.getBoundingClientRect();
+            icuControls.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            icuControls.mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+            
+            icuControls.raycaster.setFromCamera(icuControls.mouse, icuCamera);
+            const intersects = icuControls.raycaster.intersectObjects(icuScene.children, true);
+            
+            for (let hit of intersects) {
+                let obj = hit.object;
+                while (obj && (!obj.userData || !obj.userData.id)) obj = obj.parent;
+                
+                if (obj && obj.userData && obj.userData.id) {
+                    showICUInfo(obj.userData.id);
+                    return;
+                }
+            }
+        }
+        
+        function showICUInfo(type) {
+            let content = '';
+            if (type === 'bed') {
+                content = `<strong>Long-Term ICU Bed</strong><br>Part of 50 dedicated LT ICU beds across centers. Designed for prolonged critical care within a rehabilitation environment.`;
+            } else if (type === 'ventilator') {
+                content = `<strong>Invasive Ventilator</strong><br>14 ventilators with 1:1.5 nurse-to-ventilator ratio. Wellknox is the only rehab in India with this level of invasive ventilator support integrated into rehabilitation.`;
+            } else {
+                content = `<strong>Continuous Monitoring</strong><br>24×7 Critical Care Team including General Physicians, Super Specialists on call, Trained ICU Nurses and Respiratory Therapists. Infection control protocols and NABH-aligned design.`;
+            }
+            
+            const modal = document.createElement('div');
+            modal.className = `fixed inset-0 bg-black/70 z-[120] flex items-center justify-center p-6`;
+            modal.innerHTML = `
+                <div onclick="event.stopImmediatePropagation()" class="bg-white max-w-md w-full rounded-3xl p-8 modal">
+                    <div class="text-sm leading-relaxed">${content}</div>
+                    <div class="mt-7 flex gap-3">
+                        <button onclick="this.closest('.fixed').remove(); openConsultationModal()" class="flex-1 py-3 bg-[#0A5C36] text-white rounded-3xl text-sm font-semibold">SPEAK WITH ICU TEAM</button>
+                        <button onclick="this.closest('.fixed').remove()" class="flex-1 py-3 border rounded-3xl text-sm font-semibold">CLOSE</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        function resetICUCamera() {
+            if (!icuCamera || !icuControls) return;
+            icuControls.radius = 16;
+            icuControls.theta = 0.35;
+            icuControls.phi = 0.72;
+            icuControls.target.set(-1, 2.5, 0);
+            updateICUCamera();
+        }
+
+        // ========== 4. LOCATIONS 3D SCENE ==========
+        function initLocationsScene() {
+            const canvas = document.getElementById('locations-canvas');
+            if (!canvas || locationsRenderer) return;
+            
+            locationsRenderer = createRenderer(canvas);
+            locationsScene = new THREE.Scene();
+            locationsCamera = new THREE.PerspectiveCamera(55, canvas.clientWidth / canvas.clientHeight, 1, 80);
+            
+            addLights(locationsScene);
+            
+            // Ground / city base
+            const ground = new THREE.Mesh(new THREE.PlaneGeometry(32, 22), new THREE.MeshPhongMaterial({ color: 0x1E2937 }));
+            ground.rotation.x = -Math.PI * 0.5;
+            ground.position.y = -0.2;
+            locationsScene.add(ground);
+            
+            // Simple building proxies
+            const buildings = [
+                { x: -6, z: 2, w: 3.5, h: 4.5, d: 3.2 },
+                { x: 5, z: -3, w: 4, h: 5.8, d: 3.8 },
+                { x: -2, z: -6, w: 2.8, h: 3.2, d: 2.5 }
+            ];
+            
+            buildings.forEach(b => {
+                const building = new THREE.Mesh(
+                    new THREE.BoxGeometry(b.w, b.h, b.d),
+                    new THREE.MeshPhongMaterial({ color: 0x475569, shininess: 4 })
+                );
+                building.position.set(b.x, b.h / 2, b.z);
+                locationsScene.add(building);
+            });
+            
+            // Location markers
+            locationMarkers = [];
+            const markerPositions = [
+                { x: -7.5, z: 4.5, id: 0 },
+                { x: 1.5, z: 1, id: 1 },
+                { x: 6, z: 5.5, id: 2 },
+                { x: -4, z: -4, id: 3 },
+                { x: 7.5, z: -2, id: 4 }
+            ];
+            
+            markerPositions.forEach((pos, idx) => {
+                const marker = new THREE.Group();
+                
+                const base = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 0.7, 24), new THREE.MeshPhongMaterial({ color: locationsData[idx].color }));
+                base.position.y = 0.4;
+                marker.add(base);
+                
+                const top = new THREE.Mesh(new THREE.SphereGeometry(0.85, 20, 20), new THREE.MeshPhongMaterial({ color: 0xC9A227, emissive: 0x3F2A00 }));
+                top.position.y = 1.35;
+                marker.add(top);
+                
+                marker.position.set(pos.x, 0, pos.z);
+                marker.userData = { id: pos.id, type: 'location' };
+                
+                locationsScene.add(marker);
+                locationMarkers.push(marker);
+            });
+            
+            locationsCamera.position.set(0, 13, 18);
+            locationsCamera.lookAt(0, 2, 0);
+            
+            locationsControls = {
+                theta: 0.2,
+                phi: 0.68,
+                radius: 18,
+                target: new THREE.Vector3(0, 2.5, 0),
+                raycaster: new THREE.Raycaster(),
+                mouse: new THREE.Vector2(),
+                isDragging: false,
+                prevX: 0, prevY: 0
+            };
+            
+            const locDown = (e) => { locationsControls.isDragging = true; locationsControls.prevX = e.clientX; locationsControls.prevY = e.clientY; };
+            const locUp = (e) => {
+                locationsControls.isDragging = false;
+                if (Math.abs(e.clientX - locationsControls.prevX) < 7 && Math.abs(e.clientY - locationsControls.prevY) < 7) {
+                    handleLocationsClick(e, canvas);
+                }
+            };
+            const locMove = (e) => {
+                if (!locationsControls.isDragging) return;
+                const dx = e.clientX - locationsControls.prevX;
+                const dy = e.clientY - locationsControls.prevY;
+                locationsControls.theta -= dx * 0.0035;
+                locationsControls.phi = Math.max(0.35, Math.min(1.25, locationsControls.phi - dy * 0.0032));
+                updateLocationsCamera();
+                locationsControls.prevX = e.clientX;
+                locationsControls.prevY = e.clientY;
+            };
+            
+            canvas.addEventListener('pointerdown', locDown);
+            window.addEventListener('pointerup', locUp);
+            canvas.addEventListener('pointermove', locMove);
+            canvas.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                locationsControls.radius = Math.max(8, Math.min(35, locationsControls.radius + e.deltaY * 0.025));
+                updateLocationsCamera();
+            }, { passive: false });
+            
+            updateLocationsCamera();
+            animateLocations();
+            
+            window.addEventListener('resize', () => {
+                if (!locationsRenderer) return;
+                locationsCamera.aspect = canvas.clientWidth / canvas.clientHeight;
+                locationsCamera.updateProjectionMatrix();
+                locationsRenderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+            });
+        }
+        
+        function updateLocationsCamera() {
+            if (!locationsCamera) return;
+            const x = locationsControls.radius * Math.sin(locationsControls.phi) * Math.cos(locationsControls.theta);
+            const z = locationsControls.radius * Math.sin(locationsControls.phi) * Math.sin(locationsControls.theta);
+            const y = locationsControls.radius * Math.cos(locationsControls.phi) * 0.4 + 6;
+            locationsCamera.position.set(x, y, z);
+            locationsCamera.lookAt(locationsControls.target);
+        }
+        
+        function animateLocations() {
+            if (!locationsRenderer || !locationsScene || !locationsCamera) return;
+            requestAnimationFrame(animateLocations);
+            
+            // Gentle bob on markers
+            locationMarkers.forEach((m, i) => {
+                if (m) m.position.y = Math.sin(Date.now() * 0.001 + i) * 0.12 + 0.4;
+            });
+            
+            locationsRenderer.render(locationsScene, locationsCamera);
+        }
+        
+        function handleLocationsClick(event, canvas) {
+            const rect = canvas.getBoundingClientRect();
+            locationsControls.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            locationsControls.mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+            
+            locationsControls.raycaster.setFromCamera(locationsControls.mouse, locationsCamera);
+            const intersects = locationsControls.raycaster.intersectObjects(locationsScene.children, true);
+            
+            for (let hit of intersects) {
+                let obj = hit.object;
+                while (obj && (!obj.userData || obj.userData.type !== 'location')) obj = obj.parent;
+                if (obj && obj.userData) {
+                    selectLocation(obj.userData.id);
+                    return;
+                }
+            }
+        }
+        
+        function selectLocation(index) {
+            // Highlight marker
+            locationMarkers.forEach((m, i) => {
+                if (!m) return;
+                m.children.forEach(c => {
+                    if (c.material && c.material.emissive) c.material.emissive.setHex(i === index ? 0x4A2C00 : 0x000000);
+                });
+            });
+            
+            const loc = locationsData[index];
+            if (!loc) return;
+            
+            // Fly camera
+            const marker = locationMarkers[index];
+            if (marker) {
+                const targetPos = marker.position.clone();
+                targetPos.y = 3;
+                locationsControls.target.lerp(targetPos, 0.75);
+                locationsControls.radius = 9;
+                locationsControls.phi = 0.65;
+                updateLocationsCamera();
+            }
+            
+            // Show info panel
+            showLocationInfo(index);
+        }
+        
+        function showLocationInfo(index) {
+            const loc = locationsData[index];
+            const modal = document.createElement('div');
+            modal.className = `fixed inset-0 bg-black/70 z-[120] flex items-center justify-center p-6`;
+            modal.innerHTML = `
+                <div onclick="event.stopImmediatePropagation()" class="bg-white max-w-md w-full rounded-3xl overflow-hidden modal">
+                    <div class="px-8 pt-7 pb-8">
+                        <div class="uppercase text-xs tracking-[1.5px] text-emerald-700 font-semibold mb-1">HYDERABAD CENTER</div>
+                        <div class="font-bold text-3xl tracking-tighter">${loc.name}</div>
+                        <div class="mt-1 text-gray-600">${loc.address}</div>
+                        
+                        <div class="my-7 h-px bg-gray-100"></div>
+                        
+                        <div class="text-sm">Wellknox’s multi-campus presence ensures convenient access to world-class rehabilitation across Hyderabad.</div>
+                        
+                        <div class="mt-8 grid grid-cols-2 gap-3">
+                            <button onclick="this.closest('.fixed').remove(); openConsultationModal('${loc.name}')" class="py-3.5 bg-[#0A5C36] text-white rounded-3xl text-sm font-semibold">PLAN YOUR VISIT</button>
+                            <button onclick="this.closest('.fixed').remove()" class="py-3.5 border rounded-3xl text-sm font-semibold">CLOSE</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        function resetLocationsCamera() {
+            if (!locationsCamera || !locationsControls) return;
+            locationsControls.radius = 18;
+            locationsControls.theta = 0.2;
+            locationsControls.phi = 0.68;
+            locationsControls.target.set(0, 2.5, 0);
+            updateLocationsCamera();
+        }
+
+        // ==================== PROGRAM FILTERS ====================
+        function filterPrograms(type) {
+            // Update active chip
+            document.querySelectorAll('[id^="filter-"]').forEach(el => el.classList.remove('active', 'bg-[#0A5C36]', 'text-white'));
+            
+            const activeBtn = document.getElementById(`filter-${type}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'bg-[#0A5C36]', 'text-white');
+            } else {
+                document.getElementById('filter-all').classList.add('active', 'bg-[#0A5C36]', 'text-white');
+            }
+            
+            const cards = document.querySelectorAll('#programs-grid > div');
+            cards.forEach(card => {
+                if (type === 'all') {
+                    card.style.display = '';
+                } else {
+                    card.style.display = card.dataset.type === type ? '' : 'none';
+                }
+            });
+        }
+        
+        function renderPrograms() {
+            const grid = document.getElementById('programs-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            
+            programsData.forEach(prog => {
+                const card = document.createElement('div');
+                card.className = `premium-card border border-gray-200 bg-white rounded-3xl p-6 flex flex-col`;
+                card.dataset.type = prog.type;
+                
+                let icon = 'fa-hospital';
+                if (prog.category === 'Neuro') icon = 'fa-brain';
+                else if (prog.category === 'Robotics' || prog.category === 'Aqua') icon = 'fa-robot';
+                else if (prog.category === 'Geriatric') icon = 'fa-user-friends';
+                else if (prog.category === 'Pediatric') icon = 'fa-child';
+                else if (prog.category === 'Critical') icon = 'fa-heartbeat';
+                
+                card.innerHTML = `
+                    <div class="flex items-start justify-between">
+                        <div class="w-9 h-9 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-700">
+                            <i class="fa-solid ${icon} text-xl"></i>
+                        </div>
+                        <div class="text-xs px-3 py-1 rounded-2xl ${prog.type === 'inpatient' ? 'bg-emerald-700 text-white' : prog.type === 'outpatient' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'} font-medium tracking-tight">
+                            ${prog.type.toUpperCase()}
+                        </div>
+                    </div>
+                    
+                    <div class="mt-5">
+                        <div class="font-semibold text-xl tracking-tight">${prog.title}</div>
+                        <div class="text-sm text-gray-600 mt-1.5 leading-snug">${prog.desc}</div>
+                    </div>
+                    
+                    <div class="mt-auto pt-6">
+                        <button onclick="showProgramDetail(${prog.id})" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-x-1">
+                            LEARN MORE <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        function showProgramDetail(id) {
+            const prog = programsData.find(p => p.id === id);
+            if (!prog) return;
+            
+            const modal = document.createElement('div');
+            modal.className = `fixed inset-0 bg-black/70 z-[120] flex items-center justify-center p-6`;
+            modal.innerHTML = `
+                <div onclick="event.stopImmediatePropagation()" class="bg-white max-w-lg w-full rounded-3xl p-8 modal">
+                    <div class="uppercase tracking-widest text-xs text-emerald-600 font-medium">${prog.type.toUpperCase()} • ${prog.category}</div>
+                    <h3 class="font-bold text-3xl tracking-tighter mt-2">${prog.title}</h3>
+                    
+                    <div class="mt-6 text-gray-600 leading-relaxed">
+                        Evidence-based therapy protocols delivered by our expert multi-disciplinary rehab team. 
+                        Each program is customized to restore function, independence and quality of life.
+                    </div>
+                    
+                    <div class="mt-8 flex gap-3">
+                        <button onclick="this.closest('.fixed').remove(); openConsultationModal('${prog.title}')" class="flex-1 py-4 bg-[#0A5C36] text-white rounded-3xl font-semibold text-sm">ENQUIRE ABOUT THIS PROGRAM</button>
+                        <button onclick="this.closest('.fixed').remove()" class="flex-1 py-4 border rounded-3xl font-semibold text-sm">CLOSE</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // ==================== FORM HANDLING ====================
+        function openConsultationModal(prefillProgram = '') {
+            const modal = document.getElementById('consultation-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Prefill if coming from equipment or program
+            if (prefillProgram) {
+                const programSelect = document.getElementById('form-program');
+                if (programSelect) {
+                    for (let i = 0; i < programSelect.options.length; i++) {
+                        if (programSelect.options[i].text.toLowerCase().includes(prefillProgram.toLowerCase().split(' ')[0])) {
+                            programSelect.selectedIndex = i;
+                            break;
+                        }
+                    }
+                }
+            }
+            
+            // Focus first field
+            setTimeout(() => {
+                const nameField = document.getElementById('form-name');
+                if (nameField) nameField.focus();
+            }, 350);
+        }
+        
+        function closeConsultationModal() {
+            const modal = document.getElementById('consultation-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        
+        const scriptURL = "https://script.google.com/macros/s/AKfycbwQhigfwflVciFakHjhXP-1QBLGjrz2Mu7eU7SjZPaYq_FXsHjkCyZayUjreTTSOHje/exec";
+
+function submitConsultationForm(e) {
+            e.preventDefault();
+            const form=document.getElementById('consultation-form');
+            const name=document.getElementById('form-name').value.trim();
+            const phone=document.getElementById('form-phone').value.trim();
+            if(!name){alert('Please enter your name.');return;}
+            if(!/^[0-9]{10}$/.test(phone)){alert('Please enter a valid 10-digit phone number.');return;}
+            const btn=form.querySelector('button[type="submit"]');
+            const old=btn.innerHTML;
+            btn.disabled=true; btn.innerHTML='Submitting...';
+            fetch(scriptURL,{method:'POST',body:new FormData(form)})
+            .then(r=>r.json())
+            .then(res=>{
+              if(res.result==='success'){
+                closeConsultationModal();
+                document.getElementById('reference-id').textContent='WK-'+Date.now();
+                document.getElementById('success-modal').classList.remove('hidden');
+                document.getElementById('success-modal').classList.add('flex');
+                form.reset();
+              } else {alert('Submission failed.');}
+            })
+            .catch(()=>alert('Unable to submit. Please try again.'))
+            .finally(()=>{btn.disabled=false;btn.innerHTML=old;});
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.fixed').forEach(m => m.remove());
+        }
+
+        // ==================== NAV & UTILS ====================
+        function initializeNavigation() {
+            // Active nav link on scroll
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = ['journey', 'why', 'programs', 'technology', 'icu', 'locations'];
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        navLinks.forEach(link => {
+                            link.classList.remove('nav-active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('nav-active');
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.35, rootMargin: "-80px 0px -40% 0px" });
+            
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section) observer.observe(section);
+            });
+            
+            // Smooth scroll
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href').substring(1);
+                    const target = document.getElementById(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+            
+            // Mobile menu
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', () => {
+                    const nav = document.createElement('div');
+                    nav.className = `fixed inset-0 bg-black/80 z-[200] lg:hidden`;
+                    nav.innerHTML = `
+                        <div class="bg-white w-72 h-full p-8">
+                            <div class="flex justify-between mb-8">
+                                <div class="font-semibold text-xl wellknox-green">wellknox</div>
+                                <button class="text-3xl text-gray-400">&times;</button>
+                            </div>
+                            <div class="flex flex-col gap-y-2 text-lg">
+                                <a href="#journey" class="py-3 border-b">Our Journey</a>
+                                <a href="#why" class="py-3 border-b">Why Wellknox</a>
+                                <a href="#programs" class="py-3 border-b">Programs</a>
+                                <a href="#technology" class="py-3 border-b">Technology</a>
+                                <a href="#icu" class="py-3 border-b">Long-Term ICU</a>
+                                <a href="#locations" class="py-3 border-b">Locations</a>
+                            </div>
+                            <div class="mt-10">
+                                <button onclick="openConsultationModal(); this.closest('.fixed').remove()" class="w-full py-4 bg-[#0A5C36] text-white rounded-3xl font-semibold">Request Consultation</button>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(nav);
+                    nav.querySelector('button').onclick = () => nav.remove();
+                    
+                    nav.querySelectorAll('a').forEach(a => {
+                        a.onclick = () => {
+                            nav.remove();
+                            const target = document.getElementById(a.getAttribute('href').substring(1));
+                            if (target) target.scrollIntoView({ behavior: 'smooth' });
+                        };
+                    });
+                });
+            }
+        }
+        
+        function initializeFilters() {
+            // Set initial active filter
+            const allFilter = document.getElementById('filter-all');
+            if (allFilter) {
+                allFilter.classList.add('active', 'bg-[#0A5C36]', 'text-white');
+            }
+        }
+
+        function initialize3DScenes() {
+            // Lazy init on scroll into view for performance
+            const sections = [
+                { id: 'journey', init: initJourneyScene },
+                { id: 'technology', init: initEquipmentScene },
+                { id: 'icu', init: initICUScene },
+                { id: 'locations', init: initLocationsScene }
+            ];
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionId = entry.target.id;
+                        const sectionData = sections.find(s => s.id === sectionId);
+                        if (sectionData) {
+                            sectionData.init();
+                            observer.unobserve(entry.target);
+                        }
+                    }
+                });
+            }, { threshold: 0.2 });
+            
+            sections.forEach(s => {
+                const el = document.getElementById(s.id);
+                if (el) observer.observe(el);
+            });
+            
+            // Also init journey immediately (hero section)
+            setTimeout(() => {
+                const journeyCanvas = document.getElementById('journey-canvas');
+                if (journeyCanvas && !journeyRenderer) {
+                    initJourneyScene();
+                }
+            }, 1200);
+        }
+
+        function initializeEverything() {
+            initializeTailwind();
+            renderPrograms();
+            initializeNavigation();
+            initializeFilters();
+            initialize3DScenes();
+            
+            // Keyboard accessibility
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.fixed').forEach(modal => modal.remove());
+                }
+            });
+            
+            // Demo note in console
+            console.log('%c[Wellknox] Single-file production website initialized successfully. All content sourced from official brochure.', 'color:#64748B');
+            
+            // Optional: Preload one more scene if user is idle
+            setTimeout(() => {
+                const techCanvas = document.getElementById('equipment-canvas');
+                if (techCanvas && !equipmentRenderer) {
+                    // Will be initialized when scrolled into view
+                }
+            }, 4500);
+        }
+
+        // Boot application
+        window.onload = function() {
+            initializeEverything();
+        };
+        
+        // Expose key functions for debugging / future extension
+        window.WellknoxSite = {
+            resetJourney: () => resetJourneyCamera(),
+            resetEquipment: () => resetEquipmentCamera(),
+            resetICU: () => resetICUCamera(),
+            resetLocations: () => resetLocationsCamera(),
+            openForm: () => openConsultationModal()
+        };
+    </script>
+</body>
+</html>
